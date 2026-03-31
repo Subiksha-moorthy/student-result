@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Calculator</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 10px 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .calc-btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #f44336;
+            color: white;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Result Calculator</h2>
+
+    <input type="number" id="m1" placeholder="Subject 1">
+    <input type="number" id="m2" placeholder="Subject 2">
+    <input type="number" id="m3" placeholder="Subject 3">
+
+    <br>
+
+    <button class="calc-btn" onclick="calculate()">Calculate</button>
+    <button class="reset-btn" onclick="resetFields()">Reset</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    let m1 = parseInt(document.getElementById("m1").value) || 0;
+    let m2 = parseInt(document.getElementById("m2").value) || 0;
+    let m3 = parseInt(document.getElementById("m3").value) || 0;
+
+    let total = m1 + m2 + m3;
+    let avg = (total / 3).toFixed(2);
+
+    // Grade logic
+    let grade = "";
+    if (avg >= 90) grade = "A+";
+    else if (avg >= 75) grade = "A";
+    else if (avg >= 60) grade = "B";
+    else if (avg >= 50) grade = "C";
+    else grade = "F";
+
+    // Pass/Fail
+    let status = avg >= 50 ? "Pass" : "Fail";
+    let statusClass = avg >= 50 ? "pass" : "fail";
+
+    document.getElementById("result").innerHTML =
+        `<p>Total: <b>${total}</b></p>
+         <p>Average: <b>${avg}</b></p>
+         <p>Grade: <b>${grade}</b></p>
+         <p class="${statusClass}">Status: ${status}</p>`;
+}
+
+// Reset function
+function resetFields() {
+    document.getElementById("m1").value = "";
+    document.getElementById("m2").value = "";
+    document.getElementById("m3").value = "";
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
